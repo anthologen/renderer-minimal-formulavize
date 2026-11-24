@@ -2,9 +2,9 @@ import {
   ExportFormat,
   HeadlessRenderOptions,
   RendererDescriptor,
-} from "../../rendererApi";
+} from "@formulavize/renderer-api-formulavize";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
-import { makeDagSummaryText } from "./minimalExport";
+import { makeDagSummaryText } from "./minimalExport.js";
 
 export const MINIMAL_RENDERER_NAME: string = "minimal";
 

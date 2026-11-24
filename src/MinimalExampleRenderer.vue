@@ -17,8 +17,11 @@
 <script lang="ts">
 import { defineComponent, PropType } from "vue";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
-import { ExportFormat, FileExportOptions } from "../../rendererApi";
-import { makeDagSummaryText } from "./minimalExport";
+import {
+  ExportFormat,
+  FileExportOptions,
+} from "@formulavize/renderer-api-formulavize";
+import { makeDagSummaryText } from "./minimalExport.js";
 import { saveAs } from "file-saver";
 
 /**
