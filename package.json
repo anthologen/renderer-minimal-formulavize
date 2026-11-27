@@ -41,9 +41,6 @@
     "src"
   ],
   "sideEffects": false,
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "prepack": "run-s build test",
     "build": "run-s build:js build:types",
