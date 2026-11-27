@@ -16,8 +16,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.3(@codemirror/language@6.13.1))(@lezer/common@1.5.6)
       '@formulavize/renderer-api-formulavize':
-        specifier: link:../renderer-api-formulavize
-        version: link:../renderer-api-formulavize
+        specifier: ^1.0.0
+        version: 1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.3(@codemirror/language@6.13.1))(@lezer/common@1.5.6))(vue@3.5.46(typescript@6.0.3))
       '@types/file-saver':
         specifier: ^2.0.7
         version: 2.0.7
@@ -105,6 +105,15 @@ packages:
 
   '@formulavize/lezer-fiz@2.3.3':
     resolution: {integrity: sha512-ImlHLWuev5/ALTudapyRNPb4nCD7IOsQVxaHndNWO+k6RhRfdwoVEXYKfiBDPb9PJ/Z/74quUxTkRaXzjyvvuQ==}
+
+  '@formulavize/renderer-api-formulavize@1.0.0':
+    resolution: {integrity: sha512-zFQtRpTqMY8WnVHcCjhACqmo0OhKc45bVUa/mNGmNzg/R0v1fgWcwKXwm9ED7Ci+45bSzijveJODWrBOsyIhDg==}
+    peerDependencies:
+      '@formulavize/compiler-frontend-fiz': ^1.0.0
+      vue: ^3.5.44
+    peerDependenciesMeta:
+      vue:
+        optional: true
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -1257,6 +1266,12 @@ snapshots:
     dependencies:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
+
+  '@formulavize/renderer-api-formulavize@1.0.0(@formulavize/compiler-frontend-fiz@1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.3(@codemirror/language@6.13.1))(@lezer/common@1.5.6))(vue@3.5.46(typescript@6.0.3))':
+    dependencies:
+      '@formulavize/compiler-frontend-fiz': 1.0.0(@codemirror/language@6.13.1)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@formulavize/lang-fiz@2.3.3(@codemirror/language@6.13.1))(@lezer/common@1.5.6)
+    optionalDependencies:
+      vue: 3.5.46(typescript@6.0.3)
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
