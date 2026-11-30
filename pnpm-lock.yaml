@@ -36,6 +36,9 @@ importers:
       vite:
         specifier: ^8.3.5
         version: 8.3.8
+      vite-plugin-css-injected-by-js:
+        specifier: ^5.0.3
+        version: 5.0.3(vite@8.3.8)
       vitest:
         specifier: ^5.0.5
         version: 5.1.1(vite@8.3.8)
@@ -1045,6 +1048,11 @@ packages:
 
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
+
+  vite-plugin-css-injected-by-js@5.0.3:
+    resolution: {integrity: sha512-K+UsH5DfVtF9DHutSO0msLEysBpaicv/rQteVT4VbKMIUBeD0S3SgOdP5HsVoA9D7wfS94Hp84I1FxOqGfsMnw==}
+    peerDependencies:
+      vite: '>8.0.0-0'
 
   vite@8.3.8:
     resolution: {integrity: sha512-LzOn3h9rG/0vhLdXrV4yJ4QFA9eEoqCl+Yx+kGJd7aB9w6nfNgVHKSYwLPZUHrz4ZGa+t+kXjV9itvcHDLQouA==}
@@ -2318,6 +2326,10 @@ snapshots:
     dependencies:
       spdx-correct: 3.2.0
       spdx-expression-parse: 3.0.1
+
+  vite-plugin-css-injected-by-js@5.0.3(vite@8.3.8):
+    dependencies:
+      vite: 8.3.8
 
   vite@8.3.8:
     dependencies:

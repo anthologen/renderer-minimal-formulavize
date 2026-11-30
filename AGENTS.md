@@ -91,19 +91,25 @@ Types come from `vue-tsc`, not `tsc` — plain `tsc` cannot read a `.vue` file.
 It emits `MinimalExampleRenderer.vue.d.ts`, which is what `dist/index.d.ts`
 resolves its component import against.
 
-### The `inlineSfcStyles` plugin
+### Inlining the SFC styles
 
 A lib-mode build extracts an SFC's `<style>` block into a `.css` asset that
-nothing imports, so a consumer would get a **silently unstyled** renderer. The
-local `inlineSfcStyles` plugin in `vite.config.ts` folds that CSS back into the
-chunk that carries the component and drops the asset.
+nothing imports, so a consumer would get a **silently unstyled** renderer.
+`vite-plugin-css-injected-by-js` in `vite.config.ts` folds that CSS back into
+the chunk that carries the component and drops the asset. This replaced a
+hand-rolled `inlineSfcStyles` plugin; the output is byte-identical apart from a
+stray `/*$vite$:1*/` marker the plugin strips.
 
-It only touches chunks whose `moduleIds` include a `.vue` file. That is
-deliberate: it keeps `dist/meta.js` — the entry a CLI loads — free of any
-reference to `document`. The injection is also guarded at runtime
-(`typeof document === "undefined"`) and de-duplicated by a marker attribute.
-**If you add a second SFC, re-check that the DOM-free entry points stayed
-DOM-free** (`grep document dist/meta.js` should find nothing).
+`relativeCSSInjection: true` is what makes it inject per chunk, into only the
+chunks that imported CSS. That is deliberate: it keeps `dist/meta.js` — the
+entry a CLI loads — free of any reference to `document`. The plugin's injected
+code is itself guarded by `typeof document != "undefined"` and wrapped in a
+try/catch, and because it only injects the CSS a chunk actually imported, no
+de-duplication marker is needed; the `attributes` option only labels the
+`<style>` tag for debuggability. The plugin logs that it overrides
+`build.cssCodeSplit` to `true`; that is required by relative injection and is
+expected. **If you add a second SFC, re-check that the DOM-free entry points
+stayed DOM-free** (`grep document dist/meta.js` should find nothing).
 
 ## Testing instructions
 

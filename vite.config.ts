@@ -1,56 +1,8 @@
-import { defineConfig, type Plugin } from "vitest/config";
+import { defineConfig } from "vitest/config";
 import { globSync } from "node:fs";
 import path from "node:path";
 import Vue from "@vitejs/plugin-vue";
-
-/**
- * Inline the Vue SFC styles into the chunk that carries the component.
- *
- * A lib-mode build extracts an SFC's <style> block into a .css asset that
- * nothing imports, so a consumer who imports the plugin would get a silently
- * unstyled renderer. Injecting the CSS from the chunk itself keeps the package
- * a single import with no stylesheet for the host to remember.
- *
- * Only chunks that actually contain an SFC are touched, so the DOM-free entry
- * points (./meta and ./headless, the ones a CLI loads) stay free of any
- * reference to `document`. The injection is also guarded at runtime, so
- * importing a component module under Node is harmless.
- */
-function inlineSfcStyles(): Plugin {
-  const marker = "data-formulavize-renderer-styles";
-  return {
-    name: "inline-sfc-styles",
-    apply: "build",
-    enforce: "post",
-    generateBundle(_options, bundle) {
-      const css = Object.entries(bundle)
-        .filter(
-          ([name, output]) => output.type === "asset" && name.endsWith(".css"),
-        )
-        .map(([name, output]) => {
-          delete bundle[name];
-          return String((output as { source: string | Uint8Array }).source);
-        })
-        .join("");
-      if (!css) return;
-      const inject = [
-        `(function(){`,
-        `if(typeof document==="undefined")return;`,
-        `if(document.querySelector("style[${marker}]"))return;`,
-        `var s=document.createElement("style");`,
-        `s.setAttribute("${marker}","");`,
-        `s.textContent=${JSON.stringify(css)};`,
-        `document.head.appendChild(s);`,
-        `})();`,
-      ].join("");
-      for (const output of Object.values(bundle)) {
-        if (output.type !== "chunk") continue;
-        if (!output.moduleIds.some((id) => id.includes(".vue"))) continue;
-        output.code = `${inject}\n${output.code}`;
-      }
-    },
-  };
-}
+import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
 
 // Every module under src/ is its own entry so that dist/ mirrors src/ 1:1,
 // which is what makes the package's "./*" wildcard subpath export resolve.
@@ -66,7 +18,26 @@ const entries = Object.fromEntries(
 );
 
 export default defineConfig({
-  plugins: [Vue(), inlineSfcStyles()],
+  plugins: [
+    Vue(),
+    // Inline the Vue SFC styles into the chunk that carries the component.
+    //
+    // A lib-mode build extracts an SFC's <style> block into a .css asset that
+    // nothing imports, so a consumer who imports the plugin would get a
+    // silently unstyled renderer. Injecting the CSS from the chunk itself
+    // keeps the package a single import with no stylesheet for the host to
+    // remember.
+    //
+    // relativeCSSInjection injects per chunk, into only those chunks that
+    // imported CSS, so the DOM-free entry points (./meta and ./headless, the
+    // ones a CLI loads) stay free of any reference to `document`. The
+    // plugin's injected code is itself guarded by a `typeof document`
+    // check, so importing a component module under Node is harmless.
+    cssInjectedByJsPlugin({
+      relativeCSSInjection: true,
+      attributes: { "data-formulavize-renderer-styles": "" },
+    }),
+  ],
   resolve: {
     alias: { src: path.resolve(import.meta.dirname, "./src") },
   },
