@@ -20,19 +20,10 @@ const entries = Object.fromEntries(
 export default defineConfig({
   plugins: [
     Vue(),
-    // Inline the Vue SFC styles into the chunk that carries the component.
-    //
-    // A lib-mode build extracts an SFC's <style> block into a .css asset that
-    // nothing imports, so a consumer who imports the plugin would get a
-    // silently unstyled renderer. Injecting the CSS from the chunk itself
-    // keeps the package a single import with no stylesheet for the host to
-    // remember.
-    //
-    // relativeCSSInjection injects per chunk, into only those chunks that
-    // imported CSS, so the DOM-free entry points (./meta and ./headless, the
-    // ones a CLI loads) stay free of any reference to `document`. The
-    // plugin's injected code is itself guarded by a `typeof document`
-    // check, so importing a component module under Node is harmless.
+    // Folds the SFC's extracted CSS back into the chunk that carries the
+    // component, which a lib build otherwise leaves as an asset nothing
+    // imports. See "Inlining the SFC styles" in AGENTS.md for why
+    // `relativeCSSInjection` is load bearing.
     cssInjectedByJsPlugin({
       relativeCSSInjection: true,
       attributes: { "data-formulavize-renderer-styles": "" },
@@ -44,14 +35,13 @@ export default defineConfig({
   build: {
     target: "esnext",
     minify: false,
+    // Vite's lib defaults name these `dist/<entry>.js` on their own, but only
+    // because package.json says `"type": "module"`. Without that an ES build
+    // would emit `.mjs` and the `./*` subpath export would stop resolving.
     lib: { entry: entries, formats: ["es"] },
-    rollupOptions: {
+    rolldownOptions: {
       // Nothing a consumer supplies gets bundled in.
       external: (id) => !id.startsWith(".") && !path.isAbsolute(id),
-      output: {
-        entryFileNames: "[name].js",
-        chunkFileNames: "[name]-[hash].js",
-      },
     },
   },
   test: { include: ["tests/**/*.test.ts"] },
