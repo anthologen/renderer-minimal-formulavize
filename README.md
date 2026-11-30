@@ -57,8 +57,8 @@ export const minimalRendererMeta: RendererDescriptor = {
 
 Two things worth noting:
 
-- **This renderer declares no `completions`.** This is what a renderer with no 
-  style vocabulary of its own looks like — the editor simply suggests nothing 
+- **This renderer declares no `completions`.** This is what a renderer with no
+  style vocabulary of its own looks like — the editor simply suggests nothing
   inside its blocks. A renderer that _does_ have a vocabulary states it here.
 - **`renderHeadless` lives in this file**, not in a separate entry point,
   because producing text needs no DOM at all. A renderer whose headless path
@@ -77,7 +77,7 @@ export const minimalPlugin: RendererPlugin = {
 };
 ```
 
-The split matters because a headless caller imports `./meta` and never loads 
+The split matters because a headless caller imports `./meta` and never loads
 the Vue component, so a renderer's browser dependencies stay out of a CLI.
 
 ### `src/minimalExport.ts` — shared output
