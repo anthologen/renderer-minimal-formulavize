@@ -1,0 +1,77 @@
+{
+  "name": "@formulavize/renderer-minimal-formulavize",
+  "version": "1.0.0",
+  "description": "A minimal formulavize renderer: the worked reference implementation of the renderer contract",
+  "keywords": [
+    "fiz",
+    "formulavize",
+    "renderer",
+    "example"
+  ],
+  "homepage": "https://github.com/formulavize/renderer-minimal-formulavize#readme",
+  "bugs": {
+    "url": "https://github.com/formulavize/renderer-minimal-formulavize/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/formulavize/renderer-minimal-formulavize.git"
+  },
+  "license": "MIT",
+  "author": "anthologen",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "directories": {
+    "test": "tests"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "prepack": "run-s build test",
+    "build": "run-s build:js build:types",
+    "build:js": "vite build",
+    "build:types": "vue-tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:format": "prettier . --check",
+    "format": "prettier . --write",
+    "all": "run-s build test"
+  },
+  "dependencies": {
+    "file-saver": "^2.0.5"
+  },
+  "peerDependencies": {
+    "@formulavize/compiler-frontend-fiz": "^1.0.0",
+    "@formulavize/renderer-api-formulavize": "^1.0.0",
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@formulavize/compiler-frontend-fiz": "^1.0.0",
+    "@formulavize/renderer-api-formulavize": "^1.0.0",
+    "@types/file-saver": "^2.0.7",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5",
+    "vite-plugin-css-injected-by-js": "^5.0.3",
+    "vitest": "^5.0.5",
+    "vue": "^3.5.44",
+    "vue-tsc": "^3.3.14"
+  }
+}
