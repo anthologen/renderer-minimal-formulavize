@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/formulavize/renderer-minimal-formulavize/compare/v1.0.0...v1.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* make vue an optional peer dependency ([896f5a2](https://github.com/formulavize/renderer-minimal-formulavize/commit/896f5a2793f31d0b90625f6a60487852baafc62b))
+* make vue an optional peer dependency ([b30810d](https://github.com/formulavize/renderer-minimal-formulavize/commit/b30810d02eff7a4cadccb3c74006c54b8910eb38))
+
 ## 1.0.0 (2026-12-01)
 
 
