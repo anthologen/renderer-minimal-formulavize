@@ -27,6 +27,11 @@ pnpm add @formulavize/renderer-minimal-formulavize
 host and renderer share the same Vue runtime, `Dag` implementation, and
 renderer contract types.
 
+`vue` is an **optional** peer: the drawing component needs it, but `./meta`
+does not, so a command line consumer can use the descriptor and its
+`renderHeadless` without installing Vue. An app that imports the plugin from
+`.` still has to supply it.
+
 ## Register it
 
 ```ts
