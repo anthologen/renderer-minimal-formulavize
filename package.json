@@ -60,6 +60,11 @@
     "@formulavize/renderer-api-formulavize": "^1.0.0",
     "vue": "^3.5.44"
   },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@formulavize/compiler-frontend-fiz": "^1.0.0",
     "@formulavize/renderer-api-formulavize": "^1.0.0",

@@ -73,6 +73,14 @@ Four source files, one per piece of the contract:
   supplies exactly one copy of each. Two copies of the compiler frontend would
   make `Dag` two unrelated types. They are devDependencies too, so the build and
   tests resolve locally.
+- `vue` is an **optional** peer, because `./meta` does not need it and that is
+  the whole surface a node-side consumer such as `cli-formulavize` touches: it
+  would otherwise have to install Vue to write a text summary in a terminal.
+  Unlike `renderer-api-formulavize`, where `vue` is reached only by an
+  `import type`, the `.` entry here really does need it at runtime —
+  `MinimalExampleRenderer.vue` imports it to run. So an app that imports `.`
+  without Vue installed fails when it loads the component rather than warning
+  at install time. That is the intended trade.
 - `file-saver` is a real dependency: it is this renderer's own business how it
   hands the user a file.
 - Nothing here imports from the editor. A renderer that needs something from its
