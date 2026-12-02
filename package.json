@@ -1,6 +1,6 @@
 {
   "name": "@formulavize/renderer-minimal-formulavize",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A minimal formulavize renderer: the worked reference implementation of the renderer contract",
   "keywords": [
     "fiz",
